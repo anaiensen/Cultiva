@@ -1,0 +1,348 @@
+/* ==========================================================================
+   1. VARIÁVEIS DO DESIGN SYSTEM & CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+:root {
+    /* Cores do Projeto */
+    --moss-green: #3B533E;      /* Verde Musgo (Acessível para contraste de texto) */
+    --baby-yellow: #FFFDE4;     /* Amarelo Bebê suave para fundos/detalhes */
+    --pale-green: #E8F0E8;      /* Verde Pálido de fundo */
+    --dark-neutral: #1E2520;    /* Texto Principal escuro */
+    --white: #FFFFFF;
+    --accent-color: #557A5A;
+
+    /* Tipografia */
+    --font-heading: "Century Schoolbook", Georgia, serif;
+    --font-body: Garamond, Baskerville, "Baskerville Old Face", serif;
+    --base-size: 100%; /* Controlado dinamicamente via JS para acessibilidade */
+
+    /* Layout & Espaçamento */
+    --radius: 12px;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 4rem;
+    --max-width: 1200px;
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: var(--base-size);
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--dark-neutral);
+    background-color: var(--pale-green);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--moss-green);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Link de Pulo para Acessibilidade */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    background: var(--moss-green);
+    color: var(--white);
+    padding: var(--spacing-md);
+    z-index: 1000;
+}
+.skip-link:focus {
+    top: 0;
+}
+
+/* Foco teclado visível e acessível */
+input:focus-visible, button:focus-visible, a:focus-visible {
+    outline: 3px solid var(--moss-green);
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   2. MODO ALTO CONTRASTE
+   ========================================================================== */
+body.high-contrast {
+    --moss-green: #000000;
+    --baby-yellow: #FFFF00;
+    --pale-green: #000000;
+    --dark-neutral: #FFFFFF;
+    --white: #000000;
+    --accent-color: #FFFF00;
+}
+body.high-contrast input:focus-visible, 
+body.high-contrast button:focus-visible, 
+body.high-contrast a:focus-visible {
+    outline: 3px solid #FFFF00;
+}
+
+/* ==========================================================================
+   3. BARRA DE ACESSIBILIDADE & COMPONENTES GERAIS
+   ========================================================================== */
+.accessibility-toolbar {
+    background-color: var(--moss-green);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.accessibility-toolbar button {
+    background-color: var(--baby-yellow);
+    color: #1E2520; /* Garante legibilidade interna do botão */
+    border: none;
+    padding: 0.3rem 0.7rem;
+    font-family: sans-serif;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--moss-green);
+    color: var(--baby-yellow) !important;
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: var(--radius);
+    transition: var(--transition-smooth);
+}
+.btn-primary:hover {
+    filter: brightness(1.2);
+}
+
+/* ==========================================================================
+   4. LAYOUT DA PÁGINA (HEADER & HERO)
+   ========================================================================== */
+.main-header {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    display: flex;
+    flex-direction: column; /* Mobile-First */
+    align-items: center;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--moss-green);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-md);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark-neutral);
+    font-weight: bold;
+    transition: var(--transition-smooth);
+}
+.nav-links a:hover {
+    color: var(--moss-green);
+}
+
+.hero-section {
+    background-color: var(--baby-yellow);
+    padding: var(--spacing-xl) var(--spacing-md);
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+}
+
+/* ==========================================================================
+   5. SEÇÃO DE CARDS (GRID DINÂMICO)
+   ========================================================================== */
+.dicas-section {
+    max-width: var(--max-width);
+    margin: var(--spacing-xl) auto;
+    padding: 0 var(--spacing-md);
+    text-align: center;
+}
+
+/* Customização do Grid Flexível - Mudar colunas aqui se necessário */
+.cards-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile-First: Uma única coluna */
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+.card {
+    background-color: var(--white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius);
+    text-align: left;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    border-top: 5px solid var(--moss-green);
+}
+
+/* ==========================================================================
+   6. CARROSSEL DE COMPONENTES
+   ========================================================================== */
+.carousel-section {
+    background-color: var(--white);
+    padding: var(--spacing-xl) var(--spacing-md);
+    text-align: center;
+}
+
+.carousel-container {
+    position: relative;
+    max-width: 600px;
+    margin: var(--spacing-lg) auto 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+.carousel-track-container {
+    overflow: hidden;
+    width: 100%;
+    border-radius: var(--radius);
+    background-color: var(--pale-green);
+}
+
+.carousel-track {
+    display: flex;
+    list-style: none;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+    padding: var(--spacing-xl) var(--spacing-lg);
+}
+
+.carousel-btn {
+    background: var(--moss-green);
+    color: var(--baby-yellow);
+    border: none;
+    font-size: 1.5rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+    cursor: pointer;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 10;
+}
+.carousel-btn.prev { left: -20px; }
+.carousel-btn.next { right: -20px; }
+
+/* ==========================================================================
+   7. SISTEMA DE ACORDEÃO (EXPANDABLES)
+   ========================================================================== */
+.accordion-section {
+    max-width: 800px;
+    margin: var(--spacing-xl) auto;
+    padding: 0 var(--spacing-md);
+}
+
+.accordion-item {
+    background-color: var(--white);
+    margin-bottom: var(--spacing-sm);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.accordion-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: var(--spacing-md);
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--moss-green);
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accordion-icon {
+    transition: transform 0.3s ease;
+}
+
+.accordion-trigger[aria-expanded="true"] .accordion-icon {
+    transform: rotate(180deg);
+}
+
+.accordion-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+    padding: 0 var(--spacing-md);
+}
+
+/* ==========================================================================
+   8. ANIMAÇÃO SCROLL REVEAL & FOOTER
+   ========================================================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.main-footer {
+    background-color: var(--moss-green);
+    color: var(--white);
+    text-align: center;
+    padding: var(--spacing-lg) var(--spacing-md);
+    margin-top: var(--spacing-xl);
+}
+
+/* ==========================================================================
+   9. MEDIA QUERIES (RESPONSIVIDADE / DESKTOP-FIRST OVERRIDES)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .hero-content h1 {
+        font-size: 3.5rem;
+    }
+
+    /* Modifique aqui o grid das colunas para Desktop */
+    .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultiva - Horta Saudável em Casa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a href="#conteudo-principal" class="skip-link">Ir para o conteúdo principal</a>
+
+    <div class="accessibility-toolbar" role="region" aria-label="Ferramentas de Acessibilidade">
+        <button id="btn-high-contrast" aria-label="Alternar Alto Contraste" title="Alto Contraste">✶ Alto Contraste</button>
+        <button id="btn-font-decrease" aria-label="Diminuir tamanho do texto" title="Diminuir Fonte">A-</button>
+        <button id="btn-font-increase" aria-label="Aumentar tamanho do texto" title="Aumentar Fonte">A+</button>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <span aria-hidden="true">✿</span> Cultiva
+            </div>
+            <nav aria-label="Navegação Principal">
+                <ul class="nav-links">
+                    <li><a href="#introducao">Início</a></li>
+                    <li><a href="#dicas">Dicas de Cultivo</a></li>
+                    <li><a href="#guia-plantio">Guia de Plantio</a></li>
+                    <li><a href="#faq">Dúvidas Frequentes</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo-principal" tabindex="-1">
+        
+        <section id="introducao" class="hero-section reveal">
+            <div class="hero-content">
+                <h1>Cultive a vida na sua casa</h1>
+                <p>Aprenda a criar uma horta orgânica e saudável, transformando pequenos espaços em fontes de bem-estar e sustentabilidade.</p>
+                <a href="#guia-plantio" class="btn-primary">Começar Minha Horta</a>
+            </div>
+        </section>
+
+        <section id="dicas" class="dicas-section reveal" aria-labelledby="titulo-dicas">
+            <h2 id="titulo-dicas">Pilares do Plantio Saudável</h2>
+            <div id="grid-dicas" class="cards-grid">
+                </div>
+        </section>
+
+        <section id="guia-plantio" class="carousel-section reveal" aria-labelledby="titulo-carousel">
+            <h2 id="titulo-carousel">⤿ O que plantar primeiro?</h2>
+            <p class="section-subtitle"> ﹥ Arraste ou use os botões para navegar pelas plantas ideais para iniciantes.</p>
+            
+            <div class="carousel-container">
+                <button class="carousel-btn prev" id="carousel-prev" aria-label="Slide anterior">❮</button>
+                <div class="carousel-track-container">
+                    <ul class="carousel-track" id="carousel-track">
+                        </ul>
+                </div>
+                <button class="carousel-btn next" id="carousel-next" aria-label="Próximo slide">❯</button>
+            </div>
+        </section>
+
+        <section id="faq" class="accordion-section reveal" aria-labelledby="titulo-faq">
+            <h2 id="titulo-faq">Guia Prático e Dúvidas</h2>
+            <div id="accordion-container" class="accordion-wrapper">
+                </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Cultiva - Práticas de Plantio Sustentável em Casa.</p>
+            <p>Desenvolvido com foco em UX e Acessibilidade Digital.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
